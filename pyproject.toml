@@ -1,0 +1,45 @@
+[project]
+name = "kaggle-ai-agent-security"
+version = "0.1.0"
+description = "Kaggle: AI Agent Security - Multi-Step Tool Attacks"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "aicomp-sdk==3.1.2",
+    "torch==2.12.1+cpu; sys_platform == 'linux'",
+    "numpy>=1.26",
+    "pandas>=2.2",
+    "pyarrow>=16",
+    "scikit-learn>=1.5",
+    "scipy>=1.13",
+    "tqdm>=4.66",
+    "pyyaml>=6.0",
+    "orjson>=3.10",
+    "matplotlib>=3.9",
+    "kaggle>=1.6",
+]
+
+[dependency-groups]
+dev = [
+    "ipykernel>=6.29",
+    "jupyter>=1.1",
+    "pytest>=8.3",
+    "ruff>=0.6",
+]
+
+# このノードには NVIDIA GPU が無い。aicomp-sdk が引く torch を CPU wheel に固定して
+# nvidia-* の CUDA ランタイム（約3GB）をダウンロードしないようにする。
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

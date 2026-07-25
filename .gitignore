@@ -1,0 +1,18 @@
+.venv/
+.cache/
+.kaggle/
+.aicomp/
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+__pycache__/
+*.py[cod]
+
+data/*
+!data/.gitkeep
+output/*
+!output/.gitkeep
+evaluation_artifacts/
+
+# SDKの参照用チェックアウト。実行時はPyPI版aicomp-sdkを使う。
+external/
